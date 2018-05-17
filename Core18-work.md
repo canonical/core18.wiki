@@ -26,13 +26,14 @@ snap cannot yet mark the boot as successful the next boot will happen in the "ol
 * static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3) that must remain compatible with the stable core18
 * make systemd-timesyncd work (missing systemd-timesync user, tries to use /var/lib before `writable` is mounted?)
 * ensure `systemctl --failed` is clean
-* add a way to enable swap
 * check ssh/sshd systemd units and ensure there is no confusion there
 * add console-conf back and make it work
-* shrink the image again, we started with 28Mb and are at ~40Mb again
+* add a way to enable swap
+* try to shrink the image again, we started with 28Mb and are at ~40Mb again
 * get rid of all "synced" paths in /etc/system-image/writable-paths (too confusing, too many subtle bugs)
 * rename /etc/system-image/writable-paths (needs initramfs tweaks so that it looks for both names)
 * cleanup /etc,/lib and shrink as small as we can
+* ensure /writable from core16 is compatible (enough) with core18 to provide a clean upgrade (and if possible downgrade!)
 
 ### initramfs related
 * tweak initramfs to mount snapd snap into the right place(s) once we have a snapd snap

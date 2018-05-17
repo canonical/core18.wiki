@@ -39,3 +39,10 @@ snap cannot yet mark the boot as successful the next boot will happen in the "ol
 ### initramfs related
 * tweak initramfs to mount snapd snap into the right place(s) once we have a snapd snap
 * (not directly core18) make intiramfs code more robust and fallback to core snaps if snap_core is wrong (c.f. screenly)
+
+### snapd initial work
+* snapd must become a snap
+* snapd must know how what base to boot from and set snap_core= accordingly
+* snapd could use "base: core18" and we can then build using go1.10
+* A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding
+* tweak re-exec when snapd is a snap

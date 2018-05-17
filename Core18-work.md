@@ -23,7 +23,8 @@ snap cannot yet mark the boot as successful the next boot will happen in the "ol
 
 ## Open tasks
 
-* static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3) that must remain compatible with the stable core18
+* fix travis tests (snapcraft segfaults in travis but works fine locally and in LP?!?)
+* static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3 <- this needs tweaking) that must remain compatible with the stable core18
 * make systemd-timesyncd work (missing systemd-timesync user, tries to use /var/lib before `writable` is mounted?)
 * ensure `systemctl --failed` is clean
 * check ssh/sshd systemd units and ensure there is no confusion there

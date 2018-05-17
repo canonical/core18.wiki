@@ -1,0 +1,39 @@
+This wiki outlines the status of core18 as a bootable base snap.
+
+## Hacking
+The core18 snap is build using snapcraft, e.g. via sudo snapcraft,
+the resulting snap can be side-loaded on a regular "Ubuntu Core 16"
+system (available in http://cdimage.ubuntu.com/ubuntu-core/16/stable/current/).
+
+The core18 snap is build by taking the minimal bionic base tarfile from cdimage
+and tweaking it using a set of "hook" scripts in the "hooks/" directory. This
+means installing some extra packages like openssh, removing some unneeded packages
+like dpkg and tweaks/cleanups to make the snap work in the ubuntu core environment.
+
+## Testing
+
+After booting the ubuntu core image the core18 snap must be installed. Either
+by sideloading or via `snap install --edge core18`. Then the bootloader must
+be updated:
+```
+$ sudo grub-editenv /boot/grub/grubenv set snap_mode=try snap_try_core=core18_$(readlink /snap/core18/current).snap
+```
+with that the next reboot will boot into the core18 snap. Because the core18
+snap cannot yet mark the boot as successful the next boot will happen in the "old" core (useful for testing).
+
+## Open tasks
+
+* static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3) that must remain compatible with the stable core18
+* make systemd-timesyncd work (missing systemd-timesync user, tries to use /var/lib before `writable` is mounted?)
+* ensure `systemctl --failed` is clean
+* add a way to enable swap
+* check ssh/sshd systemd units and ensure there is no confusion there
+* add console-conf back and make it work
+* shrink the image again, we started with 28Mb and are at ~40Mb again
+* get rid of all "synced" paths in /etc/system-image/writable-paths (too confusing, too many subtle bugs)
+* rename /etc/system-image/writable-paths (needs initramfs tweaks so that it looks for both names)
+* cleanup /etc,/lib and shrink as small as we can
+
+### initramfs related
+* tweak initramfs to mount snapd snap into the right place(s) once we have a snapd snap
+* (not directly core18) make intiramfs code more robust and fallback to core snaps if snap_core is wrong (c.f. screenly)

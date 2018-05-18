@@ -46,3 +46,7 @@ snap cannot yet mark the boot as successful the next boot will happen in the "ol
 * snapd could use "base: core18" and we can then build using go1.10
 * A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding
 * tweak re-exec when snapd is a snap
+
+### Image creation
+* the model assertion with ubuntu core 18
+* make ubuntu-image work with core18

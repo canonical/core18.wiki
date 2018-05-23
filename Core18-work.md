@@ -13,13 +13,22 @@ like dpkg and tweaks/cleanups to make the snap work in the ubuntu core environme
 ## Testing
 
 After booting the ubuntu core image the core18 snap must be installed. Either
-by sideloading or via `snap install --edge core18`. Then the bootloader must
+by sideloading or via `snap install --edge core18 snapd`. Then the bootloader must
 be updated:
 ```
 $ sudo grub-editenv /boot/grub/grubenv set snap_mode=try snap_try_core=core18_$(readlink /snap/core18/current).snap
 ```
 with that the next reboot will boot into the core18 snap. Because the core18
 snap cannot yet mark the boot as successful the next boot will happen in the "old" core (useful for testing).
+
+With the installed `snapd` snap it is now possible to experiment a bit:
+```
+/snap/snapd/current/usr/lib/snapd/snapd
+```
+(this will complain that the bootloader cannot be found which we need to fix).
+
+And once snapd is running in a different terminal its not possible to run `/snap/snapd/current/usr/bin/snap list` etc.
+
 
 ## Open tasks
 

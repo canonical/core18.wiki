@@ -34,8 +34,6 @@ And once snapd is running in a different terminal its not possible to run `/snap
 
 * remove /var/lib/systemd/timesync dir on core->core18 upgrade (or else timesyncd will break)
 * fix travis tests (snapcraft segfaults in travis but works fine locally and in LP?!?)
-* add ca-certs to the base system
-* ensure /boot/{uboot,grub} gets mounted by the core18 snap
 * sensible version numbers for core18, e.g. (version: 18-$(date?), 18-$(seq-number))?
 * static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3 <- this needs tweaking) that must remain compatible with the stable core18
 * ensure `systemctl --failed` is clean

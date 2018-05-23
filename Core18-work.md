@@ -35,7 +35,7 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * fix travis tests (snapcraft segfaults in travis but works fine locally and in LP?!?)
 * sensible version numbers for core18, e.g. (version: 18-$(date?), 18-$(seq-number))?
 * static uid/gid map (c.f. https://github.com/snapcore/core18/pull/3 <- this needs tweaking) that must remain compatible with the stable core18
-* look at hooks/16-ensure-bootloaders and see if we can create mount units here instead of doing this mounting in the initramfs code (cf. github.com/snapcore/core-build/initramfs/scripts/ubuntu-core-rootfs:265)
+* look at hooks/16-ensure-bootloaders and see if we can create mount units here instead of doing this mounting in the initramfs code (cf. github.com/snapcore/core-build/initramfs/scripts/ubuntu-core-rootfs:265). Maybe/probably not as we want to be able to e.g. use grub from on arm as well but worth thinking about.
 * ensure `systemctl --failed` is clean
 * check ssh/sshd systemd units and ensure there is no confusion there
 * add console-conf back and make it work
@@ -51,10 +51,10 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * (not directly core18) make intiramfs code more robust and fallback to core snaps if snap_core is wrong (c.f. screenly)
 
 ### snapd initial work
-* snapd must become a snap (skeleton, does not work yet: https://github.com/snapcore/snapd/compare/master...mvo5:snapcraft-yaml?expand=1)
+* snapd must become a snap (skeleton: https://github.com/snapcore/snapd/compare/master...mvo5:snapcraft-yaml?expand=1)
 * snapd must know how what base to boot from and set snap_core= accordingly
 * snapd could use "base: core18" and we can then build using go1.10
-* A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding
+* A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding (generator?)
 * tweak re-exec when snapd is a snap
 
 ### Image creation

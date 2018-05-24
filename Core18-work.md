@@ -56,6 +56,7 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * snapd could use "base: core18" and we can then build using go1.10
 * A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding (generator?)
 * tweak re-exec when snapd is a snap
+* interfaces that are added by core need to be added to core18 now
 
 ### Image creation
 * the model assertion with ubuntu core 18

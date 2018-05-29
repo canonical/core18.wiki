@@ -38,6 +38,7 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * look at hooks/16-ensure-bootloaders and see if we can create mount units here instead of doing this mounting in the initramfs code (cf. github.com/snapcore/core-build/initramfs/scripts/ubuntu-core-rootfs:265). Maybe/probably not as we want to be able to e.g. use grub from on arm as well but worth thinking about.
 * ensure `systemctl --failed` is clean
 * compare/port core hooks
+* grub boot menu shows "Ubuntu Core 16" right now, must show "Core 18" or something.
 * add xdg-open from previous core to core18 snap *or* consider a different way to inject it
 * check ssh/sshd systemd units and ensure there is no confusion there
 * add console-conf back and make it work

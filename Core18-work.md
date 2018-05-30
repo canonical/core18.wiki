@@ -34,6 +34,7 @@ And once snapd is running in a different terminal its not possible to run `/snap
 
 * sensible version numbers for core18, e.g. (version: 18-$(date?), 18-$(seq-number))?
 * look at hooks/16-ensure-bootloaders and see if we can create mount units here instead of doing this mounting in the initramfs code (cf. github.com/snapcore/core-build/initramfs/scripts/ubuntu-core-rootfs:265). Maybe/probably not as we want to be able to e.g. use grub from on arm as well but worth thinking about.
+* look into why travis CI so frequently fails running the tests due to dpkg lockfile (on the infra) - is there something we can do about it?
 * compare/port core hooks
 * grub boot menu shows "Ubuntu Core 16" right now, must show "Core 18" or something.
 * add xdg-open from previous core to core18 snap *or* consider a different way to inject it

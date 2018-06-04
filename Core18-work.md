@@ -36,10 +36,10 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * look at hooks/16-ensure-bootloaders and see if we can create mount units here instead of doing this mounting in the initramfs code (cf. github.com/snapcore/core-build/initramfs/scripts/ubuntu-core-rootfs:265). Maybe/probably not as we want to be able to e.g. use grub from on arm as well but worth thinking about.
 * look into why travis CI so frequently fails running the tests due to dpkg lockfile (on the infra) - is there something we can do about it?
 * compare/port core hooks
-* grub boot menu shows "Ubuntu Core 16" right now, must show "Core 18" or something.
-* add xdg-open from previous core to core18 snap *or* consider a different way to inject it
+* grub boot menu shows "Ubuntu Core 16" right now, must show "Core 18" or something [in-progress https://github.com/snapcore/pc-amd64-gadget/pull/7 and https://github.com/snapcore/pc-i386-gadget/pull/5]
+* add xdg-open from previous core to core18 snap *or* consider a different way to inject it [in-progress https://github.com/snapcore/core18/pull/18/files]
 * check ssh/sshd systemd units and ensure there is no confusion there
-* add console-conf back and make it work
+* add console-conf back (done) and make it work [TODO!]
 * add a way to enable swap
 * try to shrink the image again, we started with 28Mb and are at ~40Mb again
 * get rid of all "synced" paths in /etc/system-image/writable-paths (too confusing, too many subtle bugs)

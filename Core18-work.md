@@ -53,13 +53,11 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * (not directly core18) make intiramfs code more robust and fallback to core snaps if snap_core is wrong (c.f. screenly)
 
 ### snapd initial work
-* snapd must become a snap (skeleton: https://github.com/snapcore/snapd/compare/master...mvo5:snapcraft-yaml?expand=1)
 * snapd must know how what base to boot from and set snap_core= accordingly
-* snapd could use "base: core18" and we can then build using go1.10
 * A fresh ubuntu core 18 image must be able to bootstrap somehow, i.e. initramfs must mount snapd snap or something  to trigger seeding (generator?)
 * tweak re-exec when snapd is a snap
 * interfaces that are added by core need to be added to core18 now
 
 ### Image creation
 * the model assertion with ubuntu core 18
-* make ubuntu-image work with core18
+* make ubuntu-image work with core18 (probably only a `snap prepare-image` tweak)

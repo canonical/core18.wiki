@@ -39,7 +39,6 @@ And once snapd is running in a different terminal its not possible to run `/snap
 * grub boot menu shows "Ubuntu Core 16" right now, must show "Core 18" or something [in-progress https://github.com/snapcore/pc-amd64-gadget/pull/7 and https://github.com/snapcore/pc-i386-gadget/pull/5]
 * add xdg-open from previous core to core18 snap *or* consider a different way to inject it [in-progress https://github.com/snapcore/core18/pull/18/files]
 * check ssh/sshd systemd units and ensure there is no confusion there
-* add console-conf back (done) and make it work [TODO!]
 * add a way to enable swap
 * try to shrink the image again, we started with 28Mb and are at ~40Mb again
 * get rid of all "synced" paths in /etc/system-image/writable-paths (too confusing, too many subtle bugs)
